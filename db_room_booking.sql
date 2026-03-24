@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 17, 2026 at 09:23 AM
+-- Generation Time: Mar 24, 2026 at 10:00 AM
 -- Server version: 10.4.27-MariaDB
 -- PHP Version: 8.1.12
 
@@ -20,6 +20,28 @@ SET time_zone = "+00:00";
 --
 -- Database: `db_room_booking`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin`
+--
+
+CREATE TABLE `admin` (
+  `id` int(11) NOT NULL,
+  `fristname` varchar(50) NOT NULL,
+  `lastname` varchar(50) NOT NULL,
+  `username` varchar(20) NOT NULL,
+  `password` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admin`
+--
+
+INSERT INTO `admin` (`id`, `fristname`, `lastname`, `username`, `password`) VALUES
+(1, 'มานะ', 'ใจดี', 'user', '1234'),
+(2, 'อาทิตยา', 'ขาวชูศรี', 'admin', '1234');
 
 -- --------------------------------------------------------
 
@@ -92,11 +114,18 @@ INSERT INTO `rooms` (`id`, `room_name`, `capacity`, `location`, `image`) VALUES
 (2, 'Meeting Room B', 15, 'Building A ชั้น 2', 'roomB.jpg'),
 (3, 'Conference Room C', 30, 'Building B ชั้น 3', 'roomC.jpg'),
 (4, 'Training Room D', 40, 'Building C ชั้น 1', 'roomD.jpg'),
-(5, 'Executive Room E', 10, 'Building D ชั้น 2', 'roomE.webp');
+(5, 'Executive Room E', 10, 'Building D ชั้น 2', 'roomE.webp'),
+(6, 'Meeting Room F', 50, '7', '1774340593_ไดโนเสาร์ย่าง.jfif');
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `admin`
+--
+ALTER TABLE `admin`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `bookings`
@@ -122,6 +151,12 @@ ALTER TABLE `rooms`
 --
 
 --
+-- AUTO_INCREMENT for table `admin`
+--
+ALTER TABLE `admin`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
@@ -137,7 +172,7 @@ ALTER TABLE `employees`
 -- AUTO_INCREMENT for table `rooms`
 --
 ALTER TABLE `rooms`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- Constraints for dumped tables

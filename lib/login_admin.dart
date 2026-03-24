@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'room_list.dart'; // ไปหน้า RoomList
+import 'room_crud.dart'; // ไปหน้า RoomList
 
 class LoginadminPage extends StatefulWidget {
   const LoginadminPage({super.key});
@@ -24,7 +24,7 @@ class _LoginadminPageState extends State<LoginadminPage> {
 
     try {
       var url = Uri.parse(
-          "http://localhost/flutter_booking_66708120/php_api/login.php");
+          "http://localhost/flutter_booking_66708120/php_api/login_admin.php");
 
       var response = await http.post(
         url,
@@ -39,7 +39,7 @@ class _LoginadminPageState extends State<LoginadminPage> {
       if (data["status"] == "success") {
         Navigator.pushReplacement(
           context,
-           MaterialPageRoute(builder: (context) => RoomList(name: data["name"],))
+           MaterialPageRoute(builder: (context) => RoomPage(name: data["name"],))
           );
           
         

@@ -61,7 +61,7 @@ class HomePage extends StatelessWidget {
             // 🔸 เมนู: ไปหน้า Page 2
             ListTile(
               leading: const Icon(Icons.login),
-              title: const Text('logig admin'),
+              title: const Text('login admin'),
               onTap: () {
                 Navigator.pop(context); // ปิด Drawer ก่อน
 
